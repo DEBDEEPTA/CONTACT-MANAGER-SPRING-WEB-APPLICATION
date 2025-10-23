@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{userbase::UserParent(~{::#content},~{::title},~{::script},~{::#Name},~{::#Email} )}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASHBOARD</title>
+    
+</head>
+<body>
+
+     <span id="Name">
+         <span th:text="${logedInUser.name}"></span>
+    </span>
+
+    <span id="Email">
+         <span th:text="${logedInUser.email}"></span>
+    </span>
+    
+    <section id="content" class="pl-80 pt-16">
+        <h1>This is DASHBOARD Page</h1>
+        <h3 th:text="${logedInUser.name}"></h3>
+        <h3 th:text="${logedInUser.email}"></h3>
+        <h3 th:text="${logedInUser.phoneNum}"></h3>
+        <h3 th:text="${logedInUser.countryCode}"></h3>
+        <a th:href="@{/logout}">Logout</a>
+
+    </section>
+
+
+    <script>
+		console.log("DASHBOARD page");
+	</script>
+   
+</body>
+</html>
+
+
+
+
+
+</html>

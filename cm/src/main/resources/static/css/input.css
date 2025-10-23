@@ -1,0 +1,8 @@
+
+@charset "UTF-8";
+@import "tailwindcss";
+
+/* Custom background color */
+body {
+  background-color: #F5F5F0 !important;
+}

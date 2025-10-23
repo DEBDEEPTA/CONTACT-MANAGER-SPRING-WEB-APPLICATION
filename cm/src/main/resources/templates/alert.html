@@ -1,0 +1,23 @@
+<div th:fragment="alertBox" 
+     th:if="${session.message}"
+     th:classappend="| flex items-center p-4 mb-4 text-sm text-${session.message.msgType}-800 border border-${session.message.msgType}-300 rounded-lg bg-${session.message.msgType}-50 white:bg-gray-800 white:text-${session.message.msgType}-400 white:border-${session.message.msgType}-800 |" role="alert">
+  <svg class="shrink-0 inline w-4 h-4 me-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"/>
+  </svg>
+  <span class="sr-only">Info</span>
+  <div>
+    <!-- USE *{value} -> TO ACESS THE PROPERTY OF A OBJECT DIRECTLY -->
+    <span class="font-medium" th:text="${session.message.content}"></span>
+  </div>
+</div>
+
+
+<div th:fragment="validatorBox(message)"
+     class="bg-red-100 border border-red-400 text-red-700 px-1 py-1 rounded relative" role="alert">
+  <span class="italic">
+      <span th:replace="${message}"></span>
+  </span>
+  <span class="absolute top-0 bottom-0 right-0 px-4 py-3">
+        <strong class="font-bold">&#x26A0;</strong>
+  </span>
+</div>

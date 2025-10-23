@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{userbase::UserParent(~{::#content},~{::title},~{::script},~{::#Name},~{::#Email} )}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROFILE</title>
+    
+</head>
+<body>
+
+    <span id="Name">
+         <span th:text="${logedInUser.name}"></span>
+    </span>
+
+    <span id="Email">
+         <span th:text="${logedInUser.email}"></span>
+    </span>
+       
+    <section id="content" class="pl-80 pt-16">
+        <h1>This is Profile Page</h1>
+
+    </section>
+
+
+    <script>
+		console.log("Profile page");
+	</script>
+   
+</body>
+</html>

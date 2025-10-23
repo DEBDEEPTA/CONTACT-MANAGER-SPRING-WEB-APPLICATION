@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{userbase::UserParent(~{::#content},~{::title},~{::script},~{::#Name},~{::#Email} )}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACT</title>
+
+</head>
+
+<body>
+
+    <!-- DATA FOR HEADER -->
+    <span id="Name">
+        <span th:text="${logedInUser.name}"></span>
+    </span>
+
+    <span id="Email">
+        <span th:text="${logedInUser.email}"></span>
+    </span>
+
+    <section id="content" class="pl-75 pt-16 pr-5">
+        <h1>VIEW CONTACT PAGE</h1>
+
+        <!-- TEST -->
+        <!-- <div th:each="userContact : ${UserContacts}"> -->
+        <!-- <h3>***********************************</h3> -->
+        <!-- <p th:text="${userContact.name}"></p>
+            <p th:text="${userContact.email}"></p>
+            <p th:text="${userContact.phoneNum}"></p>
+            <p th:text="${userContact.address}"></p>
+            <p th:text="${userContact.description}"></p>
+            <p th:text="${userContact.instaLink}"></p>
+            <p th:text="${userContact.linkedinLink}"></p> -->
+        <!-- <p th:text="${userContact.contactImg}"></p> -->
+        <!-- <h3>***********************************</h3> -->
+
+        <!-- </div> -->
+
+        <!-- CONTACTS COMPONENT (FLOWBITE) -->
+        <div id="contacts-component" class="pr-5">
+
+            <!-- HEADER -->
+            <div class=" w-md relative overflow-x-auto shadow-md sm:rounded-lg">
+                <div class="flex items-center justify-between 
+                     flex-column md:flex-row flex-wrap 
+                     space-y-2 md:space-y-0 py-4 px-4 bg-white">
+
+
+                    <!-- FILTER SELECTOR & SEARCH BAR -->
+                    <div class="inline-flex  gap-5 pb-5">
+                        <form th:action="@{/user/customSearchContacts}" method="get"
+                              th:object="${contactSearchForm}">
+                            <div
+                                class="flex space-x-3 p-5 items-center justify-start flex-column flex-wrap md:flex-row space-y-4 md:space-y-0 pb-4">
+                                <!-- select box   -->
+                                <div>
+                                    <select th:field="*{field}"
+                                        class="italic block p-2 ps-5 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-white focus:ring-blue-500 focus:border-blue-500">
+                                        <option selected value="">Search By</option>
+                                        <option value="name">Name</option>
+                                        <option value="phone">Phone</option>
+                                        <option value="email">Email</option>
+                                    </select>
+                                </div>
+                                <label for="table-search" class="sr-only">Search</label>
+                                <!-- SEACH BOX -->
+                                <div class="relative">
+                                    <div
+                                        class="absolute inset-y-0 rtl:inset-r-0 start-0 flex items-center ps-3 pointer-events-none">
+                                        <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true"
+                                            xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                                        </svg>
+                                    </div>
+                                    <input th:field="*{keyword}" type="text"
+                                        class="block p-2 ps-10 text-sm text-gray-900 border border-gray-300 rounded-lg w-80 bg-white focus:ring-blue-500 focus:border-blue-500"
+                                        placeholder="Search for users" />
+                                </div>
+
+                                <!-- SEARCH BUTTON -->
+                                <button type="submit"
+                                    class="p-2.5 ms-2 text-sm font-medium text-white bg-blue-700 rounded-lg border border-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300">
+                                    <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                        fill="none" viewBox="0 0 20 20">
+                                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                            stroke-width="2" d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+                                    </svg>
+                                    <span class="sr-only">Search</span>
+                                </button>
+
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- CONTENT TABLE -->
+                    <table class="w-full text-sm text-left rtl:text-right text-gray-500">
+                        <!-- TABLE HEADER -->
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">
+
+                                    <!-- User Icon Head -->
+                                    <svg class="shrink-0 w-5 h-5" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 448 512"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                                        <path
+                                            d="M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l356.6 0c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3l-59.4 0z" />
+                                    </svg>
+
+                                </th>
+
+                                <th scope="col" class="px-6 py-3">
+                                    <!-- PhoneNum Icon Head -->
+                                    <svg class="shrink-0 w-5 h-5" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 512 512"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                                        <path
+                                            d="M160.2 25C152.3 6.1 131.7-3.9 112.1 1.4l-5.5 1.5c-64.6 17.6-119.8 80.2-103.7 156.4 37.1 175 174.8 312.7 349.8 349.8 76.3 16.2 138.8-39.1 156.4-103.7l1.5-5.5c5.4-19.7-4.7-40.3-23.5-48.1l-97.3-40.5c-16.5-6.9-35.6-2.1-47 11.8l-38.6 47.2C233.9 335.4 177.3 277 144.8 205.3L189 169.3c13.9-11.3 18.6-30.4 11.8-47L160.2 25z" />
+                                    </svg>
+
+                                </th>
+
+                                <th scope="col" class="px-6 py-3">
+                                    <!-- SocialLinks Icon Head -->
+
+                                    <svg class="shrink-0 w-5 h-5" xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 576 512">
+                                        <!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                                        <path
+                                            d="M41-24.9c-9.4-9.4-24.6-9.4-33.9 0S-2.3-.3 7 9.1l528 528c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-122-122c4.2-3.4 8.3-7.1 12.1-10.9l71.1-71.1c29.3-29.3 45.8-69.1 45.8-110.6 0-86.4-70-156.5-156.5-156.5-37.3 0-73.1 13.3-101.3 37.2 20.3 10.1 38.7 23.5 54.5 39.5 14.1-8.3 30.2-12.7 46.8-12.7 51.1 0 92.5 41.4 92.5 92.5 0 24.5-9.7 48-27.1 65.4l-71.1 71.1c-3.9 3.9-8.1 7.4-12.6 10.5l-47.5-47.5c16.5-.9 29.7-14.4 30.2-31.1 0-1.3 0-2.6 0-3.9 0-86.3-69.9-156.9-156.5-156.9-19.2 0-37.9 3.5-55.5 10.2L41-24.9zM225.9 160c.6 0 1.1 0 1.7 0 15.1 0 29.5 3.7 42.1 10.2 1.8 1.2 3.6 2.3 5.5 3.1 26.8 16.3 44.8 45.9 44.8 79.6 0 .4 0 .8 0 1.2L225.9 160zM346.2 416L192 261.8c1.2 84.6 69.6 152.9 154.1 154.1zM139.7 209.5l-45.3-45.3-48.6 48.6c-29.3 29.3-45.8 69.1-45.8 110.6 0 86.4 70 156.5 156.5 156.5 37.2 0 73.1-13.3 101.3-37.2-20.3-10.1-38.8-23.5-54.6-39.5-14 8.2-30.1 12.6-46.7 12.6-51.1 0-92.5-41.4-92.5-92.5 0-24.5 9.7-48 27.1-65.4l48.6-48.6z" />
+                                    </svg>
+
+                                </th>
+
+                                <th scope="col" class="px-6 py-3">
+
+                                    <!-- Favourites Icon Head -->
+                                    <svg class="shrink-0 w-5 h-5" aria-hidden="true" fill="currentColor"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 384 512"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                                        <path
+                                            d="M64 0C28.7 0 0 28.7 0 64L0 480c0 11.5 6.2 22.2 16.2 27.8s22.3 5.5 32.2-.4L192 421.3 335.5 507.4c9.9 5.9 22.2 6.1 32.2 .4S384 491.5 384 480l0-416c0-35.3-28.7-64-64-64L64 0z" />
+                                    </svg>
+                                </th>
+
+                                <th scope="col" class="px-6 py-3 inline-flex items-center gap-2">
+                                    <!-- Edit User Icon Head -->
+                                    <svg class="fill-current shrink-0 w-5 h-5 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--!Font Awesome Pro v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M192 160c0-88.4 71.6-160 160-160 24.6 0 47.9 5.6 68.7 15.5 2.3 1.1 4 3.3 4.4 5.9s-.4 5.2-2.2 7l-87 87 0 60.7 60.7 0 87-87c1.8-1.8 4.5-2.7 7-2.2s4.7 2.1 5.9 4.4c9.9 20.8 15.5 44.2 15.5 68.7 0 88.4-71.6 160-160 160-20.6 0-40.3-3.9-58.5-11L109.3 493.3c-25 25-65.5 25-90.5 0s-25-65.5 0-90.5L203 218.5c-7.1-18.1-11-37.8-11-58.5zM352 16c-79.5 0-144 64.5-144 144 0 20.3 4.2 39.7 11.8 57.2 1.3 3 .6 6.5-1.7 8.8L30.1 414.1c-18.7 18.7-18.7 49.1 0 67.9s49.1 18.7 67.9 0L286 293.9c2.3-2.3 5.8-3 8.8-1.7 17.5 7.6 36.8 11.8 57.2 11.8 79.5 0 144-64.5 144-144 0-18.1-3.3-35.4-9.4-51.3l-80.9 80.9c-1.5 1.5-3.5 2.3-5.7 2.3l-72 0c-4.4 0-8-3.6-8-8l0-72c0-2.1 .8-4.2 2.3-5.7l80.9-80.9C387.4 19.3 370.1 16 352 16z"/></svg>
+                                    <span class="italic">Action</span> 
+                                </th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody>
+
+                            <!-- CONTACT USER_NAME & EMAIL PLACEHOLDER -->
+
+                            <!-- FIELD ROW START -->
+
+                            <tr th:object="${userContact}" th:each="userContact : ${UserContacts}"
+                                class="bg-white border-b border-gray-200 hover:bg-gray-50">
+
+                                <th scope="row" class="flex items-center px-4 py-4 text-gray-900 whitespace-nowrap">
+
+                                    <a href="#" class="inline-flex">
+                                        <!-- CONTACT IMAGE -->
+                                        <img class="w-10 h-10 rounded-full" th:src="@{*{picture}}"
+                                            onerror="this.src='https://res.cloudinary.com/dgztlxxue/image/upload/v1761124108/defaultProfile_wuok7h.png'"
+                                            src="/docs/images/people/profile-picture-1.jpg" alt="contact Image">
+                                        <div class="ps-3">
+                                            <!-- CONTACT NAME -->
+                                            <div class="text-base font-semibold"><span
+                                                    th:text="${userContact.name}"></span>
+                                            </div>
+                                            <!-- CONTACT EMAIL -->
+                                            <div class="font-normal text-gray-500"><span
+                                                    th:text="${userContact.email}"></span></div>
+                                        </div>
+                                    </a>
+                                </th>
+
+
+                                <td class="px-6 py-4">
+                                    <!-- CONTACT COUNTRY CODE -->
+                                    <span class="font-bold text-lg" th:text="${userContact.countryCode}"></span>
+                                    <!-- CONTACT PHONE NUMBER -->
+                                    <span class="text-lg" th:text="${userContact.phoneNum}"></span>
+                                </td>
+
+                                <td class="px-6 py-4 inline-flex gap-2">
+                                     <!-- LinkedInLink -->
+                                    <span class="font-bold text-lg" th:if="*{linkedinLink != null and linkedinLink != ''} ">
+                                        
+                                        <a th:href="@{'*{linkedinLink}'}" target="_blank">
+                                            <svg class="fill-current text-blue-500 shrink-0 w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg>
+                                        </a>
+                                    </span>
+                                    <!-- InstaLink -->
+                                    <span class="font-bold text-lg" th:if="*{instaLink != null and instaLink != ''} ">
+                                        
+                                        <a th:href="@{'*{instaLink}'}" target="_blank">
+                                            <svg class="fill-current text-blue-500 shrink-0 w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+                                    </span>
+                                </td>
+
+
+                                <!-- Favourites -->
+                                <td class="px-6 py-4">
+                                    <div class="flex items-center">
+
+                                        <th:block th:if="${userContact.favorite}">
+
+                                            <!-- Favourites SVG -->
+                                            <svg class="fill-current text-red-500 shrink-0 w-5 h-5" aria-hidden="true"
+                                                fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 384 512"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                                                <path
+                                                    d="M64 0C28.7 0 0 28.7 0 64L0 480c0 11.5 6.2 22.2 16.2 27.8s22.3 5.5 32.2-.4L192 421.3 335.5 507.4c9.9 5.9 22.2 6.1 32.2 .4S384 491.5 384 480l0-416c0-35.3-28.7-64-64-64L64 0z" />
+                                            </svg>
+
+                                        </th:block>
+
+                                        <th:block th:unless="${userContact.favorite}">
+                                            <!-- Favourites SVG -->
+                                            <svg class="fill-current text-red-500 shrink-0 w-5 h-5" aria-hidden="true"
+                                                fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                                                viewBox="0 0 384 512"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                                                <path
+                                                    d="M0 64C0 28.7 28.7 0 64 0L320 0c35.3 0 64 28.7 64 64l0 417.1c0 25.6-28.5 40.8-49.8 26.6L192 412.8 49.8 507.7C28.5 521.9 0 506.6 0 481.1L0 64zM64 48c-8.8 0-16 7.2-16 16l0 387.2 117.4-78.2c16.1-10.7 37.1-10.7 53.2 0L336 451.2 336 64c0-8.8-7.2-16-16-16L64 48z" />
+                                            </svg>
+                                        </th:block>
+
+
+                                    </div>
+                                </td>
+
+                                <td class="px-6 py-4 flex items-start gap-2">
+                                    <!-- EDIT CONTACT -->
+                                    <a href="#" type="button" data-modal-target="editUserModal"
+                                        data-modal-show="editUserModal"
+                                        class="font-medium text-blue-600 hover:underline">
+
+                                        <svg class="fill-current text-blue-500 shrink-0 w-5 h-5" aria-hidden="true"
+                                            fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 512 512"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.-->
+                                            <path
+                                                d="M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L368 46.1 465.9 144 490.3 119.6c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5L432 177.9 334.1 80 172.4 241.7zM96 64C43 64 0 107 0 160L0 416c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-96c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-256c0-17.7 14.3-32 32-32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L96 64z" />
+                                        </svg>
+                                    </a>
+                                    <!-- DETAIIL CONTACT VIEW -->
+                                    <a href="#">
+                                            <svg class="fill-current text-green-500 shrink-0 w-5 h-5" aria-hidden="true"
+                                            fill="currentColor" xmlns="http://www.w3.org/2000/svg" 
+                                            viewBox="0 0 512 512"><!--!Font Awesome Pro v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2025 Fonticons, Inc.--><path d="M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM224 160a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm-8 64l48 0c13.3 0 24 10.7 24 24l0 88 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l24 0 0-64-24 0c-13.3 0-24-10.7-24-24s10.7-24 24-24z"/></svg>
+                                    </a>
+                                    <!-- DELETE CONTACT -->
+                                    <a href="#">
+                                        <svg class="fill-current text-red-500 shrink-0 w-5 h-5" aria-hidden="true"
+                                            fill="currentColor" xmlns="http://www.w3.org/2000/svg" 
+                                            viewBox="0 0 448 512"><!--!Font Awesome Free v7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2025 Fonticons, Inc.--><path d="M136.7 5.9L128 32 32 32C14.3 32 0 46.3 0 64S14.3 96 32 96l384 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-96 0-8.7-26.1C306.9-7.2 294.7-16 280.9-16L167.1-16c-13.8 0-26 8.8-30.4 21.9zM416 144L32 144 53.1 467.1C54.7 492.4 75.7 512 101 512L347 512c25.3 0 46.3-19.6 47.9-44.9L416 144z"/></svg>
+                                    </a>
+                                </td>
+                            </tr>
+                            <!-- FIELD ROW END -->
+
+
+                        </tbody>
+                    </table>
+
+
+                    <!-- Edit user modal -->
+                    <div id="editUserModal" tabindex="-1" aria-hidden="true"
+                        class="fixed top-0 left-0 right-0 z-50 items-center justify-center hidden w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+                        <div class="relative w-full max-w-2xl max-h-full">
+                            <!-- Modal content -->
+                            <form class="relative bg-white rounded-lg shadow-sm">
+                                <!-- Modal header -->
+                                <div class="flex items-start justify-between p-4 border-b rounded-t border-gray-200">
+                                    <h3 class="text-xl font-semibold text-gray-900">
+                                        Edit user
+                                    </h3>
+                                    <button type="button"
+                                        class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center"
+                                        data-modal-hide="editUserModal">
+                                        <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                                            fill="none" viewBox="0 0 14 14">
+                                            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                                                stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                                        </svg>
+                                        <span class="sr-only">Close modal</span>
+                                    </button>
+                                </div>
+                                <!-- Modal body -->
+                                <div class="p-6 space-y-6">
+                                    <div class="grid grid-cols-6 gap-6">
+                                        <div class="col-span-6 sm:col-span-3">
+                                            <label for="first-name"
+                                                class="block mb-2 text-sm font-medium text-gray-900">First
+                                                Name</label>
+                                            <input type="text" name="first-name" id="first-name"
+                                                class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5"
+                                                placeholder="Bonnie" required="">
+                                        </div>
+                                        <div class="col-span-6 sm:col-span-3">
+                                            <label for="last-name"
+                                                class="block mb-2 text-sm font-medium text-gray-900">Last
+                                                Name</label>
+                                            <input type="text" name="last-name" id="last-name"
+                                                class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5"
+                                                placeholder="Green" required="">
+                                        </div>
+                                        <div class="col-span-6 sm:col-span-3">
+                                            <label for="email"
+                                                class="block mb-2 text-sm font-medium text-gray-900">Email</label>
+                                            <input type="email" name="email" id="email"
+                                                class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5"
+                                                placeholder="example@company.com" required="">
+                                        </div>
+                                        <div class="col-span-6 sm:col-span-3">
+                                            <label for="phone-number"
+                                                class="block mb-2 text-sm font-medium text-gray-900">Phone
+                                                Number</label>
+                                            <input type="number" name="phone-number" id="phone-number"
+                                                class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5"
+                                                placeholder="e.g. +(12)3456 789" required="">
+                                        </div>
+                                        <div class="col-span-6 sm:col-span-3">
+                                            <label for="department"
+                                                class="block mb-2 text-sm font-medium text-gray-900">Department</label>
+                                            <input type="text" name="department" id="department"
+                                                class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5"
+                                                placeholder="Development" required="">
+                                        </div>
+                                        <div class="col-span-6 sm:col-span-3">
+                                            <label for="company"
+                                                class="block mb-2 text-sm font-medium text-gray-900">Company</label>
+                                            <input type="number" name="company" id="company"
+                                                class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5"
+                                                placeholder="123456" required="">
+                                        </div>
+                                        <div class="col-span-6 sm:col-span-3">
+                                            <label for="current-password"
+                                                class="block mb-2 text-sm font-medium text-gray-900">Current
+                                                Password</label>
+                                            <input type="password" name="current-password" id="current-password"
+                                                class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5"
+                                                placeholder="••••••••" required="">
+                                        </div>
+                                        <div class="col-span-6 sm:col-span-3">
+                                            <label for="new-password"
+                                                class="block mb-2 text-sm font-medium text-gray-900">New
+                                                Password</label>
+                                            <input type="password" name="new-password" id="new-password"
+                                                class="shadow-xs bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-600 focus:border-blue-600 block w-full p-2.5"
+                                                placeholder="••••••••" required="">
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Modal footer -->
+                                <div
+                                    class="flex items-center p-6 space-x-3 rtl:space-x-reverse border-t border-gray-200 rounded-b">
+                                    <button type="submit"
+                                        class="text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center">Save
+                                        all</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+    </section>
+
+
+    <script>
+        console.log("CONTACTS PAGE");
+    </script>
+
+</body>
+
+</html>

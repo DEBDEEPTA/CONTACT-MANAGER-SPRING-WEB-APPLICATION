@@ -1,0 +1,29 @@
+<!doctype html>
+
+<html lang="en" 
+th:fragment="UserParent(content,title,script,Name,Email)"
+>
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<link rel="stylesheet" href="/css/output.css" th:href="@{'/css/output.css'}" />
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css" th:href="@{'https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.css'}" />
+	
+	<title data-th-replace="${title}">CM</title>
+</head>
+<body>
+<!-- parameters for header fragment -->
+<span id="profileName"><span th:replace="${Name}"></span></span>
+<span id="profileEmail"><span th:replace="${Email}"></span></span>
+
+<!-- common header & Sidebar -->
+<div th:replace="~{UserHeaderSideBar::UI(~{::#profileName},~{::#profileEmail})}"></div>
+
+	
+	<section  data-th-replace="${content}"></section>
+	
+	<script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+	
+	<section data-th-replace="${script}"></section>
+</body>
+</html>
